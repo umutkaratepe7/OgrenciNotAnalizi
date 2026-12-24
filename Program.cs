@@ -149,6 +149,7 @@ namespace OgrenciNotAnalizi
                 return "Kaldı";
         }
 
+
         static void OgrenciAra()
         {
             if (ogrenciSayisi == 0)
@@ -173,17 +174,7 @@ namespace OgrenciNotAnalizi
                 if (ogrenciAdlari[i].Contains(
                     aranan, StringComparison.CurrentCultureIgnoreCase))
                 {
-                    double ortalama = OrtalamaHesapla(
-                        notlar[i, 0], notlar[i, 1]);
-
-                    Console.WriteLine("------------------------------");
-                    Console.WriteLine("Öğrenci: " + ogrenciAdlari[i]);
-                    Console.WriteLine("Vize: " + notlar[i, 0]);
-                    Console.WriteLine("Final: " + notlar[i, 1]);
-                    Console.WriteLine("Ortalama: " + ortalama.ToString("F2"));
-                    Console.WriteLine("Harf Notu: " + HarfNotuHesapla(ortalama));
-                    Console.WriteLine("Durum: " + BasariDurumu(ortalama));
-
+                    OgrenciBilgisiGoster(i);
                     bulundu = true;
                 }
             }
@@ -193,7 +184,24 @@ namespace OgrenciNotAnalizi
                 Console.WriteLine("Aranan öğrenci bulunamadı!");
             }
         }
-    
+
+
+        static void OgrenciBilgisiGoster(int i)
+        {
+            double vize = notlar[i, 0];
+            double final = notlar[i, 1];
+            double ortalama = OrtalamaHesapla(vize, final);
+
+            Console.WriteLine("------------------------------");
+            Console.WriteLine("Öğrenci: " + ogrenciAdlari[i]);
+            Console.WriteLine("Vize: " + vize);
+            Console.WriteLine("Final: " + final);
+            Console.WriteLine("Ortalama: " + ortalama.ToString("F2"));
+            Console.WriteLine("Harf Notu: " + HarfNotuHesapla(ortalama));
+            Console.WriteLine("Durum: " + BasariDurumu(ortalama));
+        }
+
+
         static void OgrencileriListele()
         {
             if (ogrenciSayisi == 0)
@@ -206,21 +214,9 @@ namespace OgrenciNotAnalizi
 
             for (int i = 0; i < ogrenciSayisi; i++)
             {
-                double vize = notlar[i, 0];
-                double final = notlar[i, 1];
-
-                double ortalama = OrtalamaHesapla(vize, final);
-                string harfNotu = HarfNotuHesapla(ortalama);
-                string durum = BasariDurumu(ortalama);
-
-                Console.WriteLine("------------------------------");
-                Console.WriteLine("Öğrenci: " + ogrenciAdlari[i]);
-                Console.WriteLine("Vize: " + vize);
-                Console.WriteLine("Final: " + final);
-                Console.WriteLine("Ortalama: " + ortalama.ToString("F2"));
-                Console.WriteLine("Harf Notu: " + harfNotu);
-                Console.WriteLine("Durum: " + durum);
+                OgrenciBilgisiGoster(i);
             }
         }
+
     }
 }
