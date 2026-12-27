@@ -23,13 +23,9 @@ Projenin amacı, öğrencilerin sınav notlarını kaydetmek, başarı durumlar�
 - Ağırlıklı ortalama hesaplama
 - Harf notu belirleme
 - Geçti veya kaldı durumunu belirleme
-
-## Geliştirilmesi Planlanan Özellikler
-
-- Array.Sort ile başarı sıralaması
-- Özyinelemeli (Recursive) metot
-- Sınıf ortalaması hesaplama
-- Sınıf başarı raporu
+- `Array.Sort` ve `Array.Reverse` ile başarıya göre sıralama (yüksekten düşüğe)
+- Özyinelemeli (Recursive) metotlarla sınıf not toplamı ve geçen öğrenci sayısı hesaplama
+- Detaylı sınıf başarı raporu (sınıf ortalaması, geçen/kalan sayısı, başarı oranı, en yüksek/en düşük ortalama ve harf notu dağılımı)
 
 ## Not Hesaplama Sistemi
 
@@ -45,10 +41,12 @@ Ortalama = (Vize x 0.40) + (Final x 0.60)
 - Değişkenler ve sabitler
 - Aritmetik ve mantıksal operatörler
 - If-else ve switch-case
-- For, while ve do-while döngüleri
+- For, foreach, while ve do-while döngüleri
 - Tek ve çok boyutlu diziler
+- Dizi metotları (`Array.Sort`, `Array.Reverse`, `Array.IndexOf`)
 - String metotları
 - Parametre alan ve değer döndüren metotlar
+- Özyinelemeli (Recursive) metotlar
 
 ## Projeyi Çalıştırma
 
@@ -61,4 +59,4 @@ Program kapatıldığında kayıtlar silinir.
 
 ## Proje Durumu
 
-Geliştirme devam etmektedir.
+Temel modüller, başarıya göre sıralama, özyinelemeli (recursive) hesaplama metotları ve sınıf başarı raporu tamamlandı.
