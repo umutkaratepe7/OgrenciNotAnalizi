@@ -49,7 +49,7 @@ namespace OgrenciNotAnalizi
                         break;
 
                     case "4":
-                        Console.WriteLine("Sıralama seçildi.");
+                        BasariyeGoreSirala();
                         break;
 
                     case "5":
@@ -215,6 +215,38 @@ namespace OgrenciNotAnalizi
             for (int i = 0; i < ogrenciSayisi; i++)
             {
                 OgrenciBilgisiGoster(i);
+            }
+        }
+
+        static void BasariyeGoreSirala()
+        {
+            if (ogrenciSayisi == 0)
+            {
+                Console.WriteLine("Henüz öğrenci eklenmedi.");
+                return;
+            }
+
+            // Orijinal dizilerin sırasını bozmamak için paralel indeks dizisi kullanılır.
+            double[] ortalamalar = new double[ogrenciSayisi];
+            int[] siraliIndeksler = new int[ogrenciSayisi];
+
+            for (int i = 0; i < ogrenciSayisi; i++)
+            {
+                ortalamalar[i] = OrtalamaHesapla(notlar[i, 0], notlar[i, 1]);
+                siraliIndeksler[i] = i;
+            }
+
+            // Array.Sort küçükten büyüğe sıralar; yüksekten düşüğe göstermek için ters çevrilir.
+            Array.Sort(ortalamalar, siraliIndeksler);
+            Array.Reverse(ortalamalar);
+            Array.Reverse(siraliIndeksler);
+
+            Console.WriteLine("===== BAŞARIYA GÖRE SIRALAMA (YÜKSEKTEN DÜŞÜĞE) =====");
+
+            for (int i = 0; i < ogrenciSayisi; i++)
+            {
+                Console.WriteLine($"\n[{i + 1}. Sıra]");
+                OgrenciBilgisiGoster(siraliIndeksler[i]);
             }
         }
 
